@@ -1,7 +1,7 @@
 {
-  "name": "core",
-  "version": "1.0.0",
-  "description": "Please describe the basic information.",
+  "name": "@ohos/core",
+  "version": "0.0.1",
+  "description": "Tank war game core.",
   "main": "Index.ets",
   "author": "",
   "license": "Apache-2.0",

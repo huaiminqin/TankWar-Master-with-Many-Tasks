@@ -1,10 +1,12 @@
 {
   "name": "game",
-  "version": "1.0.0",
-  "description": "Please describe the basic information.",
+  "version": "0.0.1",
+  "description": "Tank War Game.",
   "main": "",
   "author": "",
   "license": "",
-  "dependencies": {}
+  "dependencies": {
+    "@ohos/core":"file:../core/build/default/outputs/default/core.har"
+  }
 }
 

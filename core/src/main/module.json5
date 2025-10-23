@@ -2,13 +2,12 @@
   "module": {
     "name": "core",
     "type": "shared",
-    "description": "$string:shared_desc",
+    "description": "core module",
     "deviceTypes": [
       "phone",
       "tablet",
       "2in1"
     ],
-    "deliveryWithInstall": true,
-    "pages": "$profile:main_pages"
+    "deliveryWithInstall": true
   }
 }

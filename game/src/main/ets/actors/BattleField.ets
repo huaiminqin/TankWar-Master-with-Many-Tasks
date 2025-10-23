@@ -1,6 +1,6 @@
 import { Actor } from "./Actor";
-import {TiledLayer} from "../core/TiledLayer"
 import ResourceManager from "../ResourceManager";
+import { TiledLayer } from "@ohos/core";
 
 export class BattleField extends TiledLayer implements Actor{
   constructor(xTiles: number, yTiles: number, g: CanvasRenderingContext2D) {
