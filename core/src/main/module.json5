@@ -1,13 +1,11 @@
 {
   "module": {
     "name": "core",
-    "type": "shared",
-    "description": "core module",
+    "type": "har",
     "deviceTypes": [
-      "phone",
+      "default",
       "tablet",
       "2in1"
-    ],
-    "deliveryWithInstall": true
+    ]
   }
 }

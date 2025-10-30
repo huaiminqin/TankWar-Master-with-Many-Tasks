@@ -11,11 +11,11 @@ export class TiledLayer extends Layer{
   private tiles:number[][] = [];
   private animatedTiles:number[] = [];
   private numAnimatedTiles:number = 0;
-  private img: ImageBitmap | undefined;
-  private battlefieldX: number = 0;
-  private battlefieldY: number = 0;
+  private img:ImageBitmap|null|undefined;
+  private offsetX:number = 0;
+  private offsetY:number = 0;
 
-  constructor(cols:number, rows:number, img: ImageBitmap | undefined, frameWidth:number,frameHeight:number, tileWidth:number, tileHeight:number) {
+  constructor(cols:number, rows:number,img:ImageBitmap, frameWidth:number,frameHeight:number, tileWidth:number, tileHeight:number) {
     super(0,0,cols * tileWidth,rows* tileHeight,true)
     this.img = img;
     this.cols = cols;
@@ -24,11 +24,7 @@ export class TiledLayer extends Layer{
     this.tileHeight = tileHeight;
     this.frameWidth = frameWidth;
     this.frameHeight = frameHeight;
-    if (this.img && frameWidth > 0 && frameHeight > 0) {
-      this.numStaticTiles = Math.floor(this.img.width / frameWidth) * Math.floor(this.img.height / frameHeight);
-    } else {
-      this.numStaticTiles = 0;
-    }
+    this.numStaticTiles = Math.floor(img.width / frameWidth) * Math.floor(img.height / frameHeight);
     for (let i = 0; i < rows; i++) {
       this.tiles[i] = [];
       for (let j = 0; j < cols; j++) {
@@ -37,6 +33,11 @@ export class TiledLayer extends Layer{
     }
     this.animatedTiles = [0,0,0,0,0];
     this.numAnimatedTiles = 0;
+  }
+
+  setOffset(x:number,y:number){
+    this.offsetX = x;
+    this.offsetY = y;
   }
 
   paint(g: CanvasRenderingContext2D): void {
@@ -55,10 +56,7 @@ export class TiledLayer extends Layer{
     let tH:number = this.frameHeight
 
     let x0 = x;
-    if (!this.img) {
-      return;
-    }
-    let imgCols = Math.floor(this.img.width / tW);
+    let imgCols = Math.floor(this.img!.width / tW);
     for (let r = r0; r < rMax; r++, y += this.tileHeight) {
       x = x0;
       for (let c = c0; c < cMax; c++, x += this.tileWidth) {
@@ -74,7 +72,7 @@ export class TiledLayer extends Layer{
         let ySrc = Math.floor(tile / imgCols) * tH;
 
         //a水平缩放，b垂直倾斜，c水平倾斜，d垂直缩放，e水平移动vp，f垂直移动vp
-        g.setTransform(1,0,0,1,this.battlefieldX,this.battlefieldY)
+        g.setTransform(1,0,0,1,this.offsetX,this.offsetY)
         g.drawImage(this.img, xSrc, ySrc, tW, tH,x,y,this.tileWidth,this.tileHeight);
         g.resetTransform()
         g.lineWidth = 1
@@ -99,12 +97,6 @@ export class TiledLayer extends Layer{
     this.numAnimatedTiles++;
 
     return -this.numAnimatedTiles;
-  }
-
-
-  setBattlefieldPosition(x:number,y:number){
-    this.battlefieldX = x;
-    this.battlefieldY = y;
   }
 
   getAnimatedTile(index:number):number {
@@ -141,20 +133,5 @@ export class TiledLayer extends Layer{
     this.animatedTiles[idx] = staticTileIndex;
   }
 
-  setBattlefieldX(value: number) {
-    this.battlefieldX = value;
-  }
-
-  getBattlefieldX(): number {
-    return this.battlefieldX;
-  }
-
-  setBattlefieldY(value: number) {
-    this.battlefieldY = value;
-  }
-
-  getBattlefieldY(): number {
-    return this.battlefieldY;
-  }
 
 }

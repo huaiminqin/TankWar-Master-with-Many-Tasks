@@ -1,11 +1,9 @@
 {
   "name": "@ohos/core",
   "version": "0.0.1",
-  "description": "Tank war game core.",
+  "description": "Game Core.",
   "main": "Index.ets",
   "author": "",
   "license": "Apache-2.0",
-  "packageType": "InterfaceHar",
-  "dependencies": {
-  }
+  "dependencies": {}
 }
