@@ -11,11 +11,11 @@ export class TiledLayer extends Layer{
   private tiles:number[][] = [];
   private animatedTiles:number[] = [];
   private numAnimatedTiles:number = 0;
-  private img:ImageBitmap|null|undefined;
+  private img: ImageBitmap | undefined;
   private battlefieldX: number = 0;
   private battlefieldY: number = 0;
 
-  constructor(cols:number, rows:number,img:ImageBitmap, frameWidth:number,frameHeight:number, tileWidth:number, tileHeight:number) {
+  constructor(cols:number, rows:number, img: ImageBitmap | undefined, frameWidth:number,frameHeight:number, tileWidth:number, tileHeight:number) {
     super(0,0,cols * tileWidth,rows* tileHeight,true)
     this.img = img;
     this.cols = cols;
@@ -24,7 +24,11 @@ export class TiledLayer extends Layer{
     this.tileHeight = tileHeight;
     this.frameWidth = frameWidth;
     this.frameHeight = frameHeight;
-    this.numStaticTiles = Math.floor(img.width / frameWidth) * Math.floor(img.height / frameHeight);
+    if (this.img && frameWidth > 0 && frameHeight > 0) {
+      this.numStaticTiles = Math.floor(this.img.width / frameWidth) * Math.floor(this.img.height / frameHeight);
+    } else {
+      this.numStaticTiles = 0;
+    }
     for (let i = 0; i < rows; i++) {
       this.tiles[i] = [];
       for (let j = 0; j < cols; j++) {
@@ -51,7 +55,10 @@ export class TiledLayer extends Layer{
     let tH:number = this.frameHeight
 
     let x0 = x;
-    let imgCols = Math.floor(this.img!.width / tW);
+    if (!this.img) {
+      return;
+    }
+    let imgCols = Math.floor(this.img.width / tW);
     for (let r = r0; r < rMax; r++, y += this.tileHeight) {
       x = x0;
       for (let c = c0; c < cMax; c++, x += this.tileWidth) {

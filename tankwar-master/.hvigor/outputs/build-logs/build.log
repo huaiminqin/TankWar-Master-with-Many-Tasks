@@ -1,0 +1,218 @@
+[2025-10-23T08:50:02.373] [DEBUG] debug-file - env: nodejsVersion=v18.20.1
+[2025-10-23T08:50:02.715] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: false,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' }
+}
+[2025-10-23T08:50:02.727] [DEBUG] debug-file - hvigorfile, resolving D:\d_exportfile\wxchatfiles2\homework\tankwar-master\tankwar-master\hvigorfile.ts
+[2025-10-23T08:50:03.908] [DEBUG] debug-file - hvigor build process will be closed with an error.
+[2025-10-23T08:50:03.783] [DEBUG] debug-file - hvigorfile, require result:  { default: { system: [Function: appTasks], plugins: [] } }
+[2025-10-23T08:50:02.716] [DEBUG] debug-file - Since current hvigor version 5.17.5 differs from last hvigor version 
+      undefined, delete file-cache.json and task-cache.json.
+[2025-10-23T08:50:02.374] [DEBUG] debug-file - env: hvigor-config.json5 content = {
+  modelVersion: '5.1.1',
+  dependencies: {},
+  execution: {},
+  logging: {},
+  debugging: {},
+  nodeOptions: {}
+}
+[2025-10-23T08:50:03.918] [WARN] debug-file - BUILD FAILED in 1 s 215 ms 
+[2025-10-23T08:50:03.932] [DEBUG] debug-file - Create  resident worker with id: 0.
+[2025-10-23T08:50:03.909] [DEBUG] debug-file - ERROR: stacktrace = Error: The modelVersion in hvigor-config.json5 is 5.1.1, 
+      and the modelVersion in oh-package.json5 is 5.0.5.
+	 Detail: they need to be consistent. Use the migration tool to update the project structure and configuration with Deveco Studio,or refer to the guide to manually update the project structure and configuration.
+    at OhosLogger.errorMessageExit (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor\src\base\log\hvigor-log.js:1:3224)
+    at OhosLogger._printErrorAndExit (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\utils\log\ohos-logger.js:1:1978)
+    at ValidateUtil.modelVersionCheck (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\utils\validate\validate-util.js:1:4142)
+    at ProjectModelImpl.projectStatusCheck (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\model\project\core-project-model-impl.js:1:5903)
+    at new CoreProjectModelImpl (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\model\project\core-project-model-impl.js:1:2978)
+    at new ProjectModelImpl (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\model\project\project-model-impl.js:1:596)
+    at new AppPlugin (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\app-plugin.js:1:514)
+    at PluginFactory.getAppPlugin (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\factory\plugin-factory.js:1:2117)
+    at appTasks (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\index.js:1:593)
+    at bindSystemPlugins (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor\src\base\internal\lifecycle\configuration.js:1:5900)
+[2025-10-23T08:50:03.783] [DEBUG] debug-file - hvigorfile, binding system plugins [Function: appTasks]
+[2025-10-23T08:50:02.716] [DEBUG] debug-file - Cache service initialization finished in 1 ms 
+[2025-10-23T08:50:02.375] [DEBUG] debug-file - env: daemon=false
+[2025-10-23T08:50:03.931] [DEBUG] debug-file - Since there is no instance or instance is terminated, create a new worker pool.
+[2025-10-23T08:50:03.934] [DEBUG] debug-file - Create  resident worker with id: 1.
+[2025-10-23T08:50:03.909] [ERROR] debug-file - Error: The modelVersion in hvigor-config.json5 is 5.1.1, 
+      and the modelVersion in oh-package.json5 is 5.0.5.
+	 Detail: they need to be consistent. Use the migration tool to update the project structure and configuration with Deveco Studio,or refer to the guide to manually update the project structure and configuration.
+    at OhosLogger.errorMessageExit (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor\src\base\log\hvigor-log.js:1:3224)
+    at OhosLogger._printErrorAndExit (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\utils\log\ohos-logger.js:1:1978)
+    at ValidateUtil.modelVersionCheck (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\utils\validate\validate-util.js:1:4142)
+    at ProjectModelImpl.projectStatusCheck (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\model\project\core-project-model-impl.js:1:5903)
+    at new CoreProjectModelImpl (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\model\project\core-project-model-impl.js:1:2978)
+    at new ProjectModelImpl (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\model\project\project-model-impl.js:1:596)
+    at new AppPlugin (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\app-plugin.js:1:514)
+    at PluginFactory.getAppPlugin (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\factory\plugin-factory.js:1:2117)
+    at appTasks (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\index.js:1:593)
+    at bindSystemPlugins (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor\src\base\internal\lifecycle\configuration.js:1:5900)
+[2025-10-23T08:50:02.375] [DEBUG] debug-file - no-daemon, use the parent process.execArgv --max-old-space-size=8192,--expose-gc
+[2025-10-23T08:50:03.931] [DEBUG] debug-file - Worker pool is initialized with config:  {
+  minPoolNum: 2,
+  maxPoolNum: undefined,
+  maxCoreSize: undefined,
+  cacheCapacity: undefined,
+  cacheTtl: undefined
+}
+[2025-10-23T08:50:03.936] [DEBUG] debug-file - Current worker pool is stopped or closed.
+[2025-10-23T08:50:03.936] [DEBUG] debug-file - Clear worker 0.
+[2025-10-23T08:50:03.936] [DEBUG] debug-file - Worker 0 has been cleared.
+[2025-10-23T08:50:03.936] [DEBUG] debug-file - Current idle worker size: 1.
+[2025-10-23T08:50:03.936] [DEBUG] debug-file - Current busy worker size: 0.
+[2025-10-23T08:50:03.936] [DEBUG] debug-file - Clear worker 1.
+[2025-10-23T08:50:03.936] [DEBUG] debug-file - Worker 1 has been cleared.
+[2025-10-23T08:50:03.936] [DEBUG] debug-file - Current idle worker size: 0.
+[2025-10-23T08:50:03.936] [DEBUG] debug-file - Current busy worker size: 0.
+[2025-10-23T08:50:03.944] [DEBUG] debug-file - hvigor build process will be closed.
+[2025-10-23T08:50:03.947] [DEBUG] debug-file - worker[0] exits with exit code 0.
+[2025-10-23T08:50:03.947] [DEBUG] debug-file - worker[1] exits with exit code 0.
+[2025-10-23T08:50:03.947] [DEBUG] debug-file - Current worker pool is terminated.
+[2025-10-23T08:53:13.416] [DEBUG] debug-file - env: nodejsVersion=v18.20.1
+[2025-10-23T08:53:13.455] [DEBUG] debug-file - env: daemon=true
+[2025-10-23T08:53:13.417] [DEBUG] debug-file - env: hvigor-config.json5 content = {
+  modelVersion: '5.0.5',
+  dependencies: {},
+  execution: {},
+  logging: {},
+  debugging: {},
+  nodeOptions: {}
+}
+[2025-10-23T08:53:13.843] [DEBUG] debug-file - java daemon tryConnect failed Error: connect ECONNREFUSED 127.0.0.1:45050
+[2025-10-23T08:53:13.849] [DEBUG] debug-file - java daemon started at port 45050 pid 6592
+[2025-10-23T08:53:13.876] [DEBUG] debug-file - session manager: set active socket. socketId=Jg4lkcACOe5ruHpRAAAB
+[2025-10-23T08:53:14.379] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2025-10-23T08:53:14.392] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: true,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' }
+}
+[2025-10-23T08:53:14.393] [DEBUG] debug-file - Since current hvigor version 5.17.5 differs from last hvigor version 
+      undefined, delete file-cache.json and task-cache.json.
+[2025-10-23T08:53:14.394] [DEBUG] debug-file - Cache service initialization finished in 2 ms 
+[2025-10-23T08:53:14.402] [DEBUG] debug-file - hvigorfile, resolving D:\d_exportfile\wxchatfiles2\homework\tankwar-master\tankwar-master\hvigorfile.ts
+[2025-10-23T08:53:15.417] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2025-10-23T08:53:15.417] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2025-10-23T08:53:15.541] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2025-10-23T08:53:15.541] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2025-10-23T08:53:15.542] [DEBUG] debug-file - Product 'default' build option initialized
+[2025-10-23T08:53:15.542] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2025-10-23T08:53:15.544] [DEBUG] debug-file - Obtain build option for product 'default'in this build.
+[2025-10-23T08:53:15.551] [DEBUG] debug-file - No signingConfig found, initRemoteHspCache failed.
+[2025-10-23T08:53:15.554] [DEBUG] debug-file - Local scan or download HarmonyOS sdk components toolchains,ets,js,native,previewer
+[2025-10-23T08:53:15.556] [DEBUG] debug-file - Local scan or download hmscore sdk components toolchains,ets,native
+[2025-10-23T08:53:15.560] [DEBUG] debug-file - Start recording SDK configuration permission data.
+[2025-10-23T08:53:15.578] [DEBUG] debug-file - Sdk init in 26 ms 
+[2025-10-23T08:53:15.590] [DEBUG] debug-file - Project task initialization takes 11 ms 
+[2025-10-23T08:53:15.590] [DEBUG] debug-file - hvigorfile, binding custom plugins []
+[2025-10-23T08:53:15.590] [DEBUG] debug-file - hvigorfile, no custom plugins were found in D:\d_exportfile\wxchatfiles2\homework\tankwar-master\tankwar-master\hvigorfile.ts
+[2025-10-23T08:53:15.590] [DEBUG] debug-file - hvigorfile, resolve finished D:\d_exportfile\wxchatfiles2\homework\tankwar-master\tankwar-master\hvigorfile.ts
+[2025-10-23T08:53:15.594] [DEBUG] debug-file - hvigorfile, resolving D:\d_exportfile\wxchatfiles2\homework\tankwar-master\tankwar-master\game\hvigorfile.ts
+[2025-10-23T08:53:15.598] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2025-10-23T08:53:15.598] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2025-10-23T08:53:15.607] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=game, buildMode=debug
+[2025-10-23T08:53:15.607] [DEBUG] debug-file - Target 'default' config initialized
+[2025-10-23T08:53:15.608] [DEBUG] debug-file - Target 'ohosTest' config initialized
+[2025-10-23T08:53:15.608] [DEBUG] debug-file - Module 'game' target 'default' build option initialized
+[2025-10-23T08:53:15.608] [DEBUG] debug-file - Module 'game' target 'ohosTest' build option initialized
+[2025-10-23T08:53:15.608] [DEBUG] debug-file - End initialize module-target build option map, moduleName=game
+[2025-10-23T08:53:15.608] [DEBUG] debug-file - Obtain build option for module 'game' target 'default'in this build.
+[2025-10-23T08:53:15.612] [DEBUG] debug-file - Module game task initialization takes 3 ms 
+[2025-10-23T08:53:15.612] [DEBUG] debug-file - hvigorfile, binding custom plugins []
+[2025-10-23T08:53:15.612] [DEBUG] debug-file - hvigorfile, no custom plugins were found in D:\d_exportfile\wxchatfiles2\homework\tankwar-master\tankwar-master\game\hvigorfile.ts
+[2025-10-23T08:53:15.612] [DEBUG] debug-file - hvigorfile, resolve finished D:\d_exportfile\wxchatfiles2\homework\tankwar-master\tankwar-master\game\hvigorfile.ts
+[2025-10-23T08:53:15.615] [DEBUG] debug-file - hvigorfile, resolving D:\d_exportfile\wxchatfiles2\homework\tankwar-master\tankwar-master\core\hvigorfile.ts
+[2025-10-23T08:53:15.618] [DEBUG] debug-file - hvigorfile, require result:  { default: { plugins: [] } }
+[2025-10-23T08:53:15.619] [DEBUG] debug-file - hvigorfile, binding system plugins null
+[2025-10-23T08:53:15.620] [DEBUG] debug-file - hvigor build process will be closed with an error.
+[2025-10-23T08:53:15.621] [DEBUG] debug-file - ERROR: stacktrace = Error: Schema validate failed.
+	 Detail: Please check the following fields.
+{
+  instancePath: 'buildOptionSet[0].arkOptions.obfuscation',
+  keyword: 'enum',
+  params: { allowedValues: [ 'ruleOptions' ] },
+  message: 'must be equal to one of the allowed values',
+  location: 'D:/d_exportfile/wxchatfiles2/homework/tankwar-master/tankwar-master/core/build-profile.json5:9:25'
+} 
+{
+  instancePath: 'buildOptionSet[0].arkOptions.obfuscation',
+  keyword: 'propertyNames',
+  params: { propertyName: 'consumerFiles' },
+  message: 'property name must be valid',
+  location: 'D:/d_exportfile/wxchatfiles2/homework/tankwar-master/tankwar-master/core/build-profile.json5:9:25'
+} 
+
+    at OhosLogger.errorMessageExit (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor\src\base\log\hvigor-log.js:1:3224)
+    at OhosLogger._printErrorAndExit (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\utils\log\ohos-logger.js:1:1978)
+    at ValidateUtil.doSchemaCheck (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\utils\validate\validate-util.js:1:9552)
+    at ValidateUtil.submitSchemaCheckWork (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\utils\validate\validate-util.js:1:8381)
+    at ModuleModelImpl.moduleBuildProfileCheck (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\model\module\core-module-model-impl.js:1:7957)
+    at PluginBuilder.createModuleModel (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\factory\core-plugin-builder.js:1:241)
+    at PluginBuilder.initPluginParam (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\factory\plugin-builder.js:1:1059)
+    at PluginBuilder.createStageHspPlugin (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\factory\plugin-builder.js:1:836)
+    at PluginFactory.getHspPlugin (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\factory\plugin-factory.js:1:5909)
+    at hspTasks (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\index.js:1:1011)
+[2025-10-23T08:53:15.621] [ERROR] debug-file - Error: Schema validate failed.
+	 Detail: Please check the following fields.
+{
+  instancePath: 'buildOptionSet[0].arkOptions.obfuscation',
+  keyword: 'enum',
+  params: { allowedValues: [ 'ruleOptions' ] },
+  message: 'must be equal to one of the allowed values',
+  location: 'D:/d_exportfile/wxchatfiles2/homework/tankwar-master/tankwar-master/core/build-profile.json5:9:25'
+} 
+{
+  instancePath: 'buildOptionSet[0].arkOptions.obfuscation',
+  keyword: 'propertyNames',
+  params: { propertyName: 'consumerFiles' },
+  message: 'property name must be valid',
+  location: 'D:/d_exportfile/wxchatfiles2/homework/tankwar-master/tankwar-master/core/build-profile.json5:9:25'
+} 
+
+    at OhosLogger.errorMessageExit (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor\src\base\log\hvigor-log.js:1:3224)
+    at OhosLogger._printErrorAndExit (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\utils\log\ohos-logger.js:1:1978)
+    at ValidateUtil.doSchemaCheck (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\utils\validate\validate-util.js:1:9552)
+    at ValidateUtil.submitSchemaCheckWork (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\utils\validate\validate-util.js:1:8381)
+    at ModuleModelImpl.moduleBuildProfileCheck (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\model\module\core-module-model-impl.js:1:7957)
+    at PluginBuilder.createModuleModel (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\factory\core-plugin-builder.js:1:241)
+    at PluginBuilder.initPluginParam (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\factory\plugin-builder.js:1:1059)
+    at PluginBuilder.createStageHspPlugin (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\factory\plugin-builder.js:1:836)
+    at PluginFactory.getHspPlugin (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\src\plugin\factory\plugin-factory.js:1:5909)
+    at hspTasks (D:\d_exportfile\wxchatfiles2\homework\devcno_studio\DevEco Studio\tools\hvigor\hvigor-ohos-plugin\index.js:1:1011)
+[2025-10-23T08:53:15.628] [WARN] debug-file - BUILD FAILED in 1 s 247 ms 
+[2025-10-23T08:53:15.639] [DEBUG] debug-file - Since there is no instance or instance is terminated, create a new worker pool.
+[2025-10-23T08:53:15.639] [DEBUG] debug-file - Worker pool is initialized with config:  {
+  minPoolNum: 2,
+  maxPoolNum: undefined,
+  maxCoreSize: undefined,
+  cacheCapacity: undefined,
+  cacheTtl: undefined
+}
+[2025-10-23T08:53:15.640] [DEBUG] debug-file - session manager: send message to worker process.
+[2025-10-23T08:53:15.641] [DEBUG] debug-file - session manager: send message to worker process.
+[2025-10-23T08:53:15.641] [DEBUG] debug-file - Create  resident worker with id: 0.
+[2025-10-23T08:53:15.643] [DEBUG] debug-file - Create  resident worker with id: 1.
+[2025-10-23T08:53:15.646] [DEBUG] debug-file - Cleanup worker 0.
+[2025-10-23T08:53:15.646] [DEBUG] debug-file - Worker 0 has been cleaned up.
+[2025-10-23T08:53:15.647] [DEBUG] debug-file - Current idle worker size: 1.
+[2025-10-23T08:53:15.647] [DEBUG] debug-file - Current resident worker size: 2.
+[2025-10-23T08:53:15.647] [DEBUG] debug-file - Cleanup worker 1.
+[2025-10-23T08:53:15.647] [DEBUG] debug-file - Worker 1 has been cleaned up.
+[2025-10-23T08:53:15.647] [DEBUG] debug-file - Current idle worker size: 0.
+[2025-10-23T08:53:15.647] [DEBUG] debug-file - Current resident worker size: 2.
+[2025-10-23T08:53:15.648] [DEBUG] debug-file - hvigor build process will be closed.
+[2025-10-23T08:53:15.651] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2025-10-23T08:53:15.652] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2025-10-23T08:53:15.652] [DEBUG] debug-file - worker[0] exits with exit code 0.
+[2025-10-23T08:53:15.652] [DEBUG] debug-file - worker[1] exits with exit code 0.

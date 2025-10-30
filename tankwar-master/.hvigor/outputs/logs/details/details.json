@@ -1,0 +1,28 @@
+{
+  "HVIGOR_OHOS_PLUGIN": {
+    "MODULES": [
+      {
+        "MODULE_NAME": "c8d46d341bea4fd5bff866a65ff8aea9",
+        "API_TYPE": "stageMode"
+      },
+      {
+        "MODULE_NAME": "a74ad8dfacd4f985eb3977517615ce25",
+        "API_TYPE": "stageMode"
+      }
+    ],
+    "BUILD_MODE": "debug"
+  },
+  "HVIGOR": {
+    "IS_INCREMENTAL": true,
+    "IS_DAEMON": true,
+    "IS_PARALLEL": true,
+    "IS_HVIGORFILE_TYPE_CHECK": false,
+    "TASK_TIME": {},
+    "BUILD_ID": "202510230853143800",
+    "ERROR_MESSAGE": {
+      "CODE": "00000",
+      "TIMESTAMP": "1761180795621"
+    },
+    "TOTAL_TIME": 1246408100
+  }
+}
