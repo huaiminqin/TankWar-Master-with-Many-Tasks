@@ -1,7 +1,9 @@
 import { Event } from '@kit.ArkTS';
 import { resourceManager } from '@kit.LocalizationKit';
+import { LayerManager } from '@ohos/core';
 import { BattleField } from '../actors/BattleField';
-import ResourceManager from '../ResourceManager';
+import Resources from '../Resources';
+import ResourceManager from '../Resources';
 
 @Entry
 @Component
@@ -14,12 +16,19 @@ struct GameScene {
   private barHeight: number = 0;
 
   private battleField: BattleField | null | undefined;
+  private layerManager: LayerManager = new LayerManager();
+  private totalLayers: number = 0;
 
   build() {
     RelativeContainer() {
       Canvas(this.context)
         .width('100%')
         .height('100%')
+        .onAppear(()=>{
+          if(!Resources.loaded){
+            Resources.loadResources();
+          }
+        })
         .onSizeChange(async (oldValue,newValue)=>{
           this.sceneWidth = JSON.parse(JSON.stringify(newValue)).width;
           this.sceneHeight = JSON.parse(JSON.stringify(newValue)).height;
@@ -34,8 +43,14 @@ struct GameScene {
           ResourceManager.BATTLE_FIELD_Y = this.sceneHeight - yTiles * ResourceManager.TILE_WIDTH - ResourceManager.BATTLE_FIELD_X;
 
           this.battleField = new BattleField(xTiles, yTiles, this.context);
+          this.battleField.initBattlefield();
 
           this.clearBackground(this.context)
+          this.drawGrid(this.context,xTiles,yTiles);
+
+          this.layerManager.append(this.battleField);
+          this.totalLayers = this.layerManager.getSize();
+          this.layerManager.paint(this.context);
         })
         .onReady(()=>{
 
@@ -56,4 +71,43 @@ struct GameScene {
       this.battleField!.getWidth(), this.battleField!.getHeight()
     )
   }
+
+  drawGrid(g:CanvasRenderingContext2D,xtiles:number,ytiles:number){
+    g.lineWidth=3
+    g.strokeStyle = '#FF0000'
+    for(let i=1;i< xtiles;i++){
+      g.beginPath()
+      g.moveTo(Resources.BATTLE_FIELD_X + i * Resources.TILE_WIDTH,Resources.BATTLE_FIELD_Y)
+      g.lineTo(Resources.BATTLE_FIELD_X + i * Resources.TILE_WIDTH,Resources.BATTLE_FIELD_Y+this.battleField!.getHeight())
+      g.stroke()
+    }
+
+    for(let i=1;i< ytiles;i++){
+      g.beginPath()
+      g.moveTo(Resources.BATTLE_FIELD_X ,Resources.BATTLE_FIELD_Y+ i * Resources.TILE_WIDTH)
+      g.lineTo(Resources.BATTLE_FIELD_X + this.battleField!.getWidth(),Resources.BATTLE_FIELD_Y+ i * Resources.TILE_WIDTH)
+      g.stroke()
+    }
+
+    g.lineWidth=1
+    g.strokeStyle = '#00FF00'
+
+    for(let i=0;i< xtiles;i++){
+      g.beginPath()
+      g.moveTo(Resources.BATTLE_FIELD_X + (i+0.5) * Resources.TILE_WIDTH ,Resources.BATTLE_FIELD_Y)
+      g.lineTo(Resources.BATTLE_FIELD_X + (i+0.5) * Resources.TILE_WIDTH,Resources.BATTLE_FIELD_Y+this.battleField!.getHeight())
+      g.stroke()
+    }
+
+    for(let i=0;i< ytiles;i++){
+      g.beginPath()
+      g.moveTo(Resources.BATTLE_FIELD_X ,Resources.BATTLE_FIELD_Y+ (i+0.5) * Resources.TILE_WIDTH)
+      g.lineTo(Resources.BATTLE_FIELD_X + this.battleField!.getWidth(),Resources.BATTLE_FIELD_Y+ (i+0.5) * Resources.TILE_WIDTH)
+      g.stroke()
+    }
+
+  }
+
+
+
 }

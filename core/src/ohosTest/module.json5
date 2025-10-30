@@ -3,7 +3,7 @@
     "name": "core_test",
     "type": "feature",
     "deviceTypes": [
-      "phone",
+      "default",
       "tablet",
       "2in1"
     ],
