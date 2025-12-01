@@ -41,6 +41,10 @@
     {
       "name": "core",
       "srcPath": "./core",
+    },
+    {
+      "name": "util",
+      "srcPath": "./util",
     }
   ]
 }

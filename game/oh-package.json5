@@ -6,7 +6,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "@ohos/core": "file:../core"
+    "@ohos/core":"file:../core/build/default/outputs/default/core.har"
   }
 }
 

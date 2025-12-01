@@ -1,5 +1,8 @@
 {
   "src": [
+    "screen/StartScreen",
+    "screen/SplashScreen",
+    "screen/StageScreen",
     "screen/GameScene"
   ]
 }

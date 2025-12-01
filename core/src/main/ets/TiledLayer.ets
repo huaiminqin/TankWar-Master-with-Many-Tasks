@@ -12,11 +12,11 @@ export class TiledLayer extends Layer{
   private animatedTiles:number[] = [];
   private numAnimatedTiles:number = 0;
   private img:ImageBitmap|null|undefined;
-  private offsetX:number = 0;
-  private offsetY:number = 0;
 
-  constructor(cols:number, rows:number,img:ImageBitmap, frameWidth:number,frameHeight:number, tileWidth:number, tileHeight:number) {
-    super(0,0,cols * tileWidth,rows* tileHeight,true)
+  constructor(cols:number, rows:number,img:ImageBitmap, frameWidth:number,
+    frameHeight:number, tileWidth:number, tileHeight:number
+  ) {
+    super(0, 0, cols * tileWidth, rows * tileHeight, true);
     this.img = img;
     this.cols = cols;
     this.rows = rows;
@@ -35,10 +35,6 @@ export class TiledLayer extends Layer{
     this.numAnimatedTiles = 0;
   }
 
-  setOffset(x:number,y:number){
-    this.offsetX = x;
-    this.offsetY = y;
-  }
 
   paint(g: CanvasRenderingContext2D): void {
     if (!this.isVisible())
@@ -72,12 +68,14 @@ export class TiledLayer extends Layer{
         let ySrc = Math.floor(tile / imgCols) * tH;
 
         //a水平缩放，b垂直倾斜，c水平倾斜，d垂直缩放，e水平移动vp，f垂直移动vp
-        g.setTransform(1,0,0,1,this.offsetX,this.offsetY)
+        g.setTransform(1,0,0,1,this.getOffsetX(),this.getOffsetY());
         g.drawImage(this.img, xSrc, ySrc, tW, tH,x,y,this.tileWidth,this.tileHeight);
         g.resetTransform()
-        g.lineWidth = 1
-        g.strokeStyle= '#ff0000'
-        g.strokeRect(x,y, this.tileWidth, this.tileHeight)
+        if(this.isBorder()){
+          g.lineWidth = 1
+          g.strokeStyle= '#ffffff'
+          g.strokeRect(x,y, this.tileWidth, this.tileHeight)
+        }
       }
     }
   }
@@ -100,7 +98,7 @@ export class TiledLayer extends Layer{
   }
 
   getAnimatedTile(index:number):number {
-    let idx = -index - 1;
+    let idx = -1 - index;
     return this.animatedTiles[idx];
   }
 
