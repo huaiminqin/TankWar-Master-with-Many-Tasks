@@ -27,6 +27,7 @@ export struct GameScene {
   private barHeight: number = 0;
 
   private battleField: BattleField | null | undefined;
+
   private layerManager: LayerManager = new LayerManager();
   private totalLayers: number = 0;
 
