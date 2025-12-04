@@ -1,6 +1,6 @@
 import { Event } from '@kit.ArkTS';
 import { resourceManager } from '@kit.LocalizationKit';
-import { Layer, LayerManager } from '@ohos/core';
+import { Layer, LayerManager, Sprite } from '@ohos/core';
 import { Actor } from '../actors/Actor';
 import { Powerup } from '../actors/actor/Powerup';
 import { BattleField } from '../actors/BattleField';
@@ -14,6 +14,7 @@ import ResourceManager from '../Resources';
 import { KeyCode } from '@kit.InputKit';
 import { Explosions } from '../actors/Explosions';
 import { Scores } from '../actors/Scores';
+import { router } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -44,6 +45,34 @@ export struct GameScene {
   private enemySpawnStartTime: number = 0;
   private enemySpawnPeriod: number = 20000;
   private timeTaken: number = 0;
+
+  private gameStatus: Sprite | null = null;
+  private imgGameover: ImageBitmap = Resources.getImage(Resources.GAME_OVER_SMALL);
+  private imgPause: ImageBitmap = Resources.getImage(Resources.PAUSE);
+  private imgNumberBlack: ImageBitmap = Resources.getImage(Resources.NUMBER_BLACK);
+  private imgEnemyIcon: ImageBitmap = Resources.getImage(Resources.ENEMY_ICON);
+  private imgIP: ImageBitmap = Resources.getImage(Resources.IP);
+  private imgFlag: ImageBitmap = Resources.getImage(Resources.FLAG);
+  private imgPlayerIcon: ImageBitmap = Resources.getImage(Resources.PLAYER_ICON);
+
+  private marginX: number = 0;
+  private marginY: number = 0;
+
+  private flagHeight:number = 0;
+  private flagWidth:number=0;
+  private enemyHeight:number = 0;
+  private enemyWidth:number = 0;
+  private playerHeight:number=0;
+  private playerWidth:number = 0;
+  private ipHeight:number = 0;
+  private ipWidth:number=0;
+  private iconWidth:number = 0;
+  private gameOverWidth:number = 0;
+  private gameOverHeight:number = 0;
+
+  private gameOverStartTime: number = 0;
+  private gameOverPeriod: number = 8000;
+
 
   build() {
     RelativeContainer() {
@@ -94,9 +123,30 @@ export struct GameScene {
           this.layerManager.append(this.battleField);
           this.totalLayers = this.layerManager.getSize();
 
+          this.iconWidth = (this.sceneWidth - Resources.BATTLE_FIELD_X*2)/17;
+          this.flagHeight = this.barHeight * .7;
+          this.flagWidth = this.iconWidth * 2;
+          this.enemyHeight = this.flagHeight /2;
+          this.enemyWidth = this.iconWidth;
+          this.playerHeight = this.enemyHeight;
+          this.playerWidth = this.iconWidth;
+          this.ipHeight = this.enemyHeight;
+          this.ipWidth = this.iconWidth*2;
+          this.marginY = this.barHeight * .2;
+          this.marginX = Resources.BATTLE_FIELD_X;
+
+          this.gameOverWidth = this.sceneWidth * .6;
+          this.gameOverHeight = this.imgGameover.height * this.gameOverWidth / this.imgGameover.width ;
+          this.gameStatus = new Sprite(this.imgGameover, this.imgGameover.width, this.imgGameover.height,
+            this.gameOverWidth,this.gameOverHeight
+          );
+          this.gameStatus.setPosition((this.sceneWidth - this.gameStatus.getWidth()) / 2,this.sceneHeight);
+          this.gameStatus.setBorder(Resources.SHOW_BORDER);
+          this.gameStatus.setVisible(false);
+
+          this.newGame();
         })
         .onReady(()=>{
-          this.newGame();
           this.intervalID = setInterval(async () => {
             await this.run();
           }, 200)
@@ -182,7 +232,6 @@ export struct GameScene {
   run() {
     this.tick();
     this.updateGame(this.context);
-
   }
 
   updateGame(g: CanvasRenderingContext2D) {
@@ -190,17 +239,55 @@ export struct GameScene {
     // if(Resources.SHOW_GRID){
     //   this.drawGrid(g,this.battleField!.getXTiles(),this.battleField!.getYTiles());
     // }
-    // this.drawScoreBar(g);
+    this.drawScoreBar(g);
     this.layerManager.paint(g)
     // if(this.gameStatus!.isVisible()){
     //   this.gameStatus!.paint(g);
     // }
   }
 
+  drawScoreBar(g: CanvasRenderingContext2D) {
+    let x: number = 0, y: number = 0;
+    for (let i = 0; i < GameScene.enemyTankRemains - Tanks.getVisibleEnemyTanks(); i++) {
+      let changeRow: number = i > 9 ? 1 : 0;
+      x = this.marginX + (i % 10) * this.enemyWidth;
+      y = this.marginY + changeRow * this.enemyHeight;
+      g.drawImage(this.imgEnemyIcon, 0, 0, this.imgEnemyIcon.width, this.imgEnemyIcon.height,
+        x, y, this.enemyWidth, this.enemyHeight
+      );
+    }
+    //draw IP
+    x = this.marginX + this.enemyWidth * 10.5;
+    y = this.marginY;
+    g.drawImage(this.imgIP, 0, 0,this.imgIP.width,this.imgIP.height,x,y,this.ipWidth,this.ipHeight);
+    g.drawImage(this.imgPlayerIcon, 0, 0,this.imgPlayerIcon.width,this.imgPlayerIcon.height,x,y+this.playerHeight,this.playerWidth,this.playerHeight);
+    let lives: number = this.playerTank!.getAvaiableLives();
+    this.drawNumber(g, lives, x + this.playerWidth, y + this.playerHeight);
+
+    x += this.ipWidth + this.enemyWidth * .5;
+    y = this.marginY;
+    g.drawImage(this.imgFlag, 0, 0,this.imgFlag.width,this.imgFlag.height,x,y,this.flagWidth,this.flagHeight);
+    this.drawNumber(g, Resources.gameLevel, x + this.flagWidth, y + this.playerHeight);
+  }
+
+  drawNumber(g: CanvasRenderingContext2D, number: number, x: number, y: number) {
+    let imageNumber: ImageBitmap = this.imgNumberBlack;
+    let strNumber: string = number.toString();
+    let srcWidth: number = imageNumber.width / 10;
+    let srcHeight: number = imageNumber.height;
+
+    for (let i = 0; i < strNumber.length; i++) {
+      let ch: string = strNumber.charAt(i);
+      let index: number = parseInt(ch);
+      g.drawImage(imageNumber, index * srcWidth, 0, srcWidth, srcHeight, x + i * this.iconWidth, y, this.iconWidth, this.playerHeight);
+    }
+  }
+
+
   newGame(){
-    // if (Resources.isPlayingSound) {
-    //   Resources.playSound(Resources.OPEN_SOUND);
-    // }
+    if (Resources.isPlayingSound) {
+      Resources.playSound(Resources.OPEN_SOUND);
+    }
     this.playerTank!.initTank();
     this.playerTank!.setAvaiableLives(this.defaultPlayerLive);
     Tanks.explodeAllEnemies();
@@ -213,21 +300,21 @@ export struct GameScene {
     GameScene.canPutPowerup = false;
     this.enemySpawnStartTime = 0;
     this.putPowerupStartTime = 0;
-    // this.gameOverStartTime = 0;
-    // this.gameStatus!.setVisible(false);
-    // if (this.isGameover) {
-    //   this.playerTank!.setScore(0);
-    // }
-    // this.isGameover = false;
-    // for (let i = 0; i < 4; i++) {
-    //   GameScene.enemyTanksCount[i] = 0;
-    // }
-    // try {
-    //   //battleField.initBattlefield(this.getClass().getResourceAsStream(fileName));
-    //   // this.battleField.readBattlefieldFromHZK(ResourceManager.gameLevels[ResourceManager.gameLevel]);
-    // } catch (e) {
-    //   //inglore the exception.
-    // }
+    this.gameOverStartTime = 0;
+    this.gameStatus!.setVisible(false);
+    if (this.isGameover) {
+      this.playerTank!.setScore(0);
+    }
+    this.isGameover = false;
+    for (let i = 0; i < 4; i++) {
+      GameScene.enemyTanksCount[i] = 0;
+    }
+    try {
+      //battleField.initBattlefield(this.getClass().getResourceAsStream(fileName));
+      // this.battleField.readBattlefieldFromHZK(ResourceManager.gameLevels[ResourceManager.gameLevel]);
+    } catch (e) {
+      //inglore the exception.
+    }
 
   }
 
@@ -260,8 +347,8 @@ export struct GameScene {
         }
       }else{
         if (Tanks.getVisibleEnemyTanks() == 0) {
-          // Resources.gameLevel++;
-          // router.pushUrl({ url: 'screen/ScoreScreen' })
+          Resources.gameLevel++;
+          router.pushUrl({ url: 'screen/ScoreScreen' })
         }
       }
       if(canSpawnEnemyTank){
@@ -292,30 +379,30 @@ export struct GameScene {
           this.playerTank!.initTank();
           this.playerTank!.setVisible(true);
         } else {
-          // this.gameOver();
+          this.gameOver();
         }
       }
 
       if (Powerups.isHomeDestroyed()) {
-        // this.gameOver();
+        this.gameOver();
       }
       //put an poweup in the battle field
       if ((tickTime - this.putPowerupStartTime > this.putPowerupPeriod) || GameScene.canPutPowerup) {
         this.putAnPowerup();
       }
     }else{
-      // if (((tickTime - this.gameOverStartTime) < this.gameOverPeriod) && this.gameOverStartTime > 0) {
-      //   let finalY: number = (this.sceneHeight - this.gameStatus!.getHeight()  - this.barHeight) / 2 ;
-      //   if (this.gameStatus!.getY() > finalY) {
-      //     this.gameStatus!.setPosition(this.gameStatus!.getX(), this.gameStatus!.getY() - 20);
-      //   }
-      // } else {
-      //   clearInterval(this.intervalID)
-      //   this.gameOverStartTime = 0;
-      //   setTimeout(()=>{
-      //     router.pushUrl({ url: 'screen/ScoreScreen' })
-      //   },5000)
-      // }
+      if (((tickTime - this.gameOverStartTime) < this.gameOverPeriod) && this.gameOverStartTime > 0) {
+        let finalY: number = (this.sceneHeight - this.gameStatus!.getHeight()  - this.barHeight) / 2 ;
+        if (this.gameStatus!.getY() > finalY) {
+          this.gameStatus!.setPosition(this.gameStatus!.getX(), this.gameStatus!.getY() - 20);
+        }
+      } else {
+        clearInterval(this.intervalID)
+        this.gameOverStartTime = 0;
+        setTimeout(()=>{
+          router.pushUrl({ url: 'screen/ScoreScreen' })
+        },5000)
+      }
     }
   }
 
@@ -385,6 +472,12 @@ export struct GameScene {
 
   }
 
+  gameOver() {
+    this.isGameover = true;
+    this.gameStatus!.setVisible(true);
+    this.playerTank!.stop();
+    this.gameOverStartTime = Date.now();
+  }
 
 
 }

@@ -154,9 +154,9 @@ export class PlayerTank extends Tank {
       this.setDirection( BattleField.NONE);
       bullet = Bullets.getFreeBullet();
       if (bullet != null) {
-        // if(Resources.isPlayingSound){
-        //   Resources.playSound(Resources.SHOOT_SOUND);
-        // }
+        if(Resources.isPlayingSound){
+          Resources.playSound(Resources.SHOOT_SOUND);
+        }
         let x = this.getX()+this.getWidth()/2-bullet.getWidth()/2;
         let y = this.getY()+this.getHeight()/2-bullet.getHeight()/2;
         bullet.setSpeed(Resources.TILE_WIDTH / 2);

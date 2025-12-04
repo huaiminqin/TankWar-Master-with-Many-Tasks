@@ -2,7 +2,9 @@ import { LayerManager, Sprite } from "@ohos/core";
 import Resources from "../../Resources";
 import { Actor } from "../Actor";
 import { Bullet } from "../actor/Bullet";
+import { Explosion } from "../actor/Explosion";
 import { BattleField } from "../BattleField";
+import { Explosions } from "../Explosions";
 import { Tanks } from "../Tanks";
 
 export abstract class Tank extends Sprite implements Actor{
@@ -133,7 +135,8 @@ export abstract class Tank extends Sprite implements Actor{
   explode() {
     let x = this.getX();
     let y = this.getY();
-    // Explosions.explode(x, y, Explosion.BIG);
+    Explosions.explode(x, y, Explosion.BIG);
+    this.setVisible(false)
   }
 
 }

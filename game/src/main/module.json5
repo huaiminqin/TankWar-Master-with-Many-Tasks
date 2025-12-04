@@ -17,9 +17,9 @@
         "name": "TankWar",
         "srcEntry": "./ets/TankWar.ets",
         "description": "$string:GameAbility_desc",
-        "icon": "$media:icon",
+        "icon": "$media:tank",
         "label": "$string:GameAbility_label",
-        "startWindowIcon": "$media:startIcon",
+        "startWindowIcon": "$media:tank",
         "startWindowBackground": "$color:start_window_background",
         "exported": true,
         "skills": [
