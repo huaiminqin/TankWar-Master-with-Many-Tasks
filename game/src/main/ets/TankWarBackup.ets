@@ -13,4 +13,5 @@ export default class GameBackupAbility extends BackupExtensionAbility {
     hilog.info(DOMAIN, 'testTag', 'onRestore ok %{public}s', JSON.stringify(bundleVersion));
     await Promise.resolve();
   }
+
 }
