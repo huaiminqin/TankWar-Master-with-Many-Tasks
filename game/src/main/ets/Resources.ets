@@ -76,6 +76,7 @@ export default class Resources{
     new ImageBitmap('raw/guidebee.png'),
     new ImageBitmap('raw/ip.png'),
   ]
+
   private static tileImage:ImageBitmap
   private static settings: RenderingContextSettings = new RenderingContextSettings(true)
 
