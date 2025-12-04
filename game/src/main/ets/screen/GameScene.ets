@@ -37,7 +37,6 @@ export struct GameScene {
   private putPowerupStartTime: number = 0;
   private putPowerupPeriod: number = 120000;
 
-
   private playerTank: PlayerTank | null | undefined;
   private defaultPlayerLive: number = 9;
   private intervalID: number = 0;
