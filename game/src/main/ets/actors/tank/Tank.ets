@@ -77,6 +77,7 @@ export abstract class Tank extends Sprite implements Actor{
               this.getX(), this.getY() - this.getSpeed(), this.getWidth(), this.getSpeed()
             )) {
               this.tryMove(0, -this.getSpeed());
+
             }
             break;
           case BattleField.EAST:
