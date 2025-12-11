@@ -113,7 +113,6 @@ export struct GameScene {
           Bullets.setLayerManager(this.layerManager);
 
           Explosions.create();
-          Explosions.setBattleField(this.battleField);
           Explosions.setLayerManager(this.layerManager);
 
           Scores.create();

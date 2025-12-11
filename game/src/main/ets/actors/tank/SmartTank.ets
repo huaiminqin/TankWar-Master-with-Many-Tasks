@@ -1,4 +1,5 @@
 import Resources from "../../Resources";
+import { Score } from "../actor/Score";
 import { BattleField } from "../BattleField";
 import { Tanks } from "../Tanks";
 import { EnemyTank } from "./EnemyTank";
@@ -10,7 +11,7 @@ export class SmartTank extends EnemyTank {
     this.setDirection(BattleField.SOUTH);
     this.setSpeed(Resources.TILE_WIDTH / 2);
     this.setType(Tanks.TYPE_SMART);
-    // this.setScore(Score.SCORE_200)
+    this.setScore(Score.SCORE_200)
   }
 
   private dist(a:number,b:number):number{
@@ -23,139 +24,139 @@ export class SmartTank extends EnemyTank {
     let minDistance: number = Infinity;
     let distance: number = 0;
 
-    // let blockedeast: boolean = this.getBattleField()!.containsImpassableArea(
-    //   this.getX() + this.getSpeed(), this.getY(), this.getWidth(), this.getHeight()
-    // );
-    // let blockedsouth: boolean = this.getBattleField()!.containsImpassableArea(
-    //   this.getX(), this.getY() + this.getSpeed(), this.getWidth(), this.getHeight()
-    // );
-    // let blockedwest: boolean = this.getBattleField()!.containsImpassableArea(
-    //   this.getX() - this.getSpeed(), this.getY(), this.getWidth(), this.getHeight()
-    // );
-    // let blockednorth: boolean = this.getBattleField()!.containsImpassableArea(
-    //   this.getX(), this.getY() - this.getSpeed(), this.getWidth(), this.getHeight()
-    // );
-    // if (this.getDirection() == BattleField.NORTH) {
-    //   if (!blockedwest) {
-    //     distance = this.dist(this.getX() - this.getSpeed() - playerTank.getX(), this.getY() - playerTank.getY())
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.WEST;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   if (!blockedeast) {
-    //     distance = this.dist(this.getX() + this.getSpeed() - playerTank.getX(), this.getY() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.EAST;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   if (!blockednorth) {
-    //     distance = this.dist(this.getX() - playerTank.getX(), this.getY() - this.getSpeed() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.NORTH;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   distance = this.dist(this.getX() - playerTank.getX(), this.getY() - playerTank.getY());
-    //   if (distance < minDistance) {
-    //     newdir = BattleField.NONE;
-    //     minDistance = distance;
-    //   }
-    // } else if (this.getDirection() == BattleField.WEST) {
-    //   if (!blockedwest) {
-    //     distance = this.dist(this.getX() - this.getSpeed() - playerTank.getX(), this.getY() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.WEST;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   if (!blockedsouth) {
-    //     distance = this.dist(this.getX() - playerTank.getX(),this.getY() + this.getSpeed() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.SOUTH;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   if (!blockednorth) {
-    //     distance = this.dist(this.getX() - playerTank.getX(),this.getY() - this.getSpeed() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.NORTH;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   distance = this.dist(this.getX() - playerTank.getX(),this.getY() - playerTank.getY());
-    //   if (distance < minDistance) {
-    //     newdir = BattleField.NONE;
-    //     minDistance = distance;
-    //   }
-    // } else if (this.getDirection() == BattleField.SOUTH) {
-    //   if (!blockedwest) {
-    //     distance = this.dist(this.getX() - this.getSpeed() - playerTank.getX(),this.getY() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.WEST;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   if (!blockedsouth) {
-    //     distance = this.dist(this.getX() - playerTank.getX(),this.getY() + this.getSpeed() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.SOUTH;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   if (!blockedeast) {
-    //     distance = this.dist(this.getX() + this.getSpeed() - playerTank.getX(),this.getY() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.EAST;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   distance = this.dist(this.getX() - playerTank.getX(),this.getY() - playerTank.getY());
-    //   if (distance < minDistance) {
-    //     newdir = BattleField.NONE;
-    //     minDistance = distance;
-    //   }
-    // } else if (this.getDirection() == BattleField.EAST) {
-    //   if (!blockednorth) {
-    //     distance = this.dist(this.getX() - playerTank.getX(),this.getY() - this.getSpeed() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.NORTH;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   if (!blockedsouth) {
-    //     distance = this.dist(this.getX() - playerTank.getX(),this.getY() + this.getSpeed() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.SOUTH;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //
-    //   if (!blockedeast) {
-    //     distance = this.dist(this.getX() + this.getSpeed() - playerTank.getX(),this.getY() - playerTank.getY());
-    //     if (distance < minDistance) {
-    //       newdir = BattleField.EAST;
-    //       minDistance = distance;
-    //     }
-    //   }
-    //   distance = this.dist(this.getX() - playerTank.getX(),this.getY() - playerTank.getY());
-    //   if (distance < minDistance) {
-    //     newdir = BattleField.NONE;
-    //     minDistance = distance;
-    //   }
-    // } else {
-    //   if (Math.floor(Math.abs(Math.random() * 11) % 10) > 5) {
-    //     newdir = Math.floor(Math.abs(Math.random() * 5) % 4);
-    //   }
-    // }
-    // this.changeDirection(newdir);
-    //
-    // this.setShooting(false) ;
-    // let shoot: number = Math.floor(Math.abs(Math.random() * 110) % 100);
-    // if (shoot >= 50 || this.lookforPlayer(this.getDirection())) {
-    //   this.setShooting(true);
-    // }
+    let blockedeast: boolean = this.getBattleField()!.containsImpassableArea(
+      this.getX() + this.getSpeed(), this.getY(), this.getWidth(), this.getHeight()
+    );
+    let blockedsouth: boolean = this.getBattleField()!.containsImpassableArea(
+      this.getX(), this.getY() + this.getSpeed(), this.getWidth(), this.getHeight()
+    );
+    let blockedwest: boolean = this.getBattleField()!.containsImpassableArea(
+      this.getX() - this.getSpeed(), this.getY(), this.getWidth(), this.getHeight()
+    );
+    let blockednorth: boolean = this.getBattleField()!.containsImpassableArea(
+      this.getX(), this.getY() - this.getSpeed(), this.getWidth(), this.getHeight()
+    );
+    if (this.getDirection() == BattleField.NORTH) {
+      if (!blockedwest) {
+        distance = this.dist(this.getX() - this.getSpeed() - playerTank.getX(), this.getY() - playerTank.getY())
+        if (distance < minDistance) {
+          newdir = BattleField.WEST;
+          minDistance = distance;
+        }
+      }
+      if (!blockedeast) {
+        distance = this.dist(this.getX() + this.getSpeed() - playerTank.getX(), this.getY() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.EAST;
+          minDistance = distance;
+        }
+      }
+      if (!blockednorth) {
+        distance = this.dist(this.getX() - playerTank.getX(), this.getY() - this.getSpeed() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.NORTH;
+          minDistance = distance;
+        }
+      }
+      distance = this.dist(this.getX() - playerTank.getX(), this.getY() - playerTank.getY());
+      if (distance < minDistance) {
+        newdir = BattleField.NONE;
+        minDistance = distance;
+      }
+    } else if (this.getDirection() == BattleField.WEST) {
+      if (!blockedwest) {
+        distance = this.dist(this.getX() - this.getSpeed() - playerTank.getX(), this.getY() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.WEST;
+          minDistance = distance;
+        }
+      }
+      if (!blockedsouth) {
+        distance = this.dist(this.getX() - playerTank.getX(),this.getY() + this.getSpeed() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.SOUTH;
+          minDistance = distance;
+        }
+      }
+      if (!blockednorth) {
+        distance = this.dist(this.getX() - playerTank.getX(),this.getY() - this.getSpeed() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.NORTH;
+          minDistance = distance;
+        }
+      }
+      distance = this.dist(this.getX() - playerTank.getX(),this.getY() - playerTank.getY());
+      if (distance < minDistance) {
+        newdir = BattleField.NONE;
+        minDistance = distance;
+      }
+    } else if (this.getDirection() == BattleField.SOUTH) {
+      if (!blockedwest) {
+        distance = this.dist(this.getX() - this.getSpeed() - playerTank.getX(),this.getY() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.WEST;
+          minDistance = distance;
+        }
+      }
+      if (!blockedsouth) {
+        distance = this.dist(this.getX() - playerTank.getX(),this.getY() + this.getSpeed() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.SOUTH;
+          minDistance = distance;
+        }
+      }
+      if (!blockedeast) {
+        distance = this.dist(this.getX() + this.getSpeed() - playerTank.getX(),this.getY() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.EAST;
+          minDistance = distance;
+        }
+      }
+      distance = this.dist(this.getX() - playerTank.getX(),this.getY() - playerTank.getY());
+      if (distance < minDistance) {
+        newdir = BattleField.NONE;
+        minDistance = distance;
+      }
+    } else if (this.getDirection() == BattleField.EAST) {
+      if (!blockednorth) {
+        distance = this.dist(this.getX() - playerTank.getX(),this.getY() - this.getSpeed() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.NORTH;
+          minDistance = distance;
+        }
+      }
+      if (!blockedsouth) {
+        distance = this.dist(this.getX() - playerTank.getX(),this.getY() + this.getSpeed() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.SOUTH;
+          minDistance = distance;
+        }
+      }
+
+      if (!blockedeast) {
+        distance = this.dist(this.getX() + this.getSpeed() - playerTank.getX(),this.getY() - playerTank.getY());
+        if (distance < minDistance) {
+          newdir = BattleField.EAST;
+          minDistance = distance;
+        }
+      }
+      distance = this.dist(this.getX() - playerTank.getX(),this.getY() - playerTank.getY());
+      if (distance < minDistance) {
+        newdir = BattleField.NONE;
+        minDistance = distance;
+      }
+    } else {
+      if (Math.floor(Math.abs(Math.random() * 11) % 10) > 5) {
+        newdir = Math.floor(Math.abs(Math.random() * 5) % 4);
+      }
+    }
+    this.changeDirection(newdir);
+
+    this.setShooting(false) ;
+    let shoot: number = Math.floor(Math.abs(Math.random() * 110) % 100);
+    if (shoot >= 50 || this.lookforPlayer(this.getDirection())) {
+      this.setShooting(true);
+    }
     super.think();
   }
 

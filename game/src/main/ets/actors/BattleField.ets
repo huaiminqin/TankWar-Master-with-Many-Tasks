@@ -5,6 +5,7 @@ import { hilog } from "@kit.PerformanceAnalysisKit";
 import { EnemyTank } from "./tank/EnemyTank";
 import { PlayerTank } from "./tank/PlayerTank";
 import { Powerup } from "./actor/Powerup";
+import { Bullet } from "./actor/Bullet";
 
 export class BattleField extends TiledLayer implements Actor{
   public static NONE: number = -1;
@@ -109,17 +110,17 @@ export class BattleField extends TiledLayer implements Actor{
           this.setCell(col[i], row[j], 0);
           bRet = true;
         } else if (cell == this.CONCRETE_WALL) {
-          // if (strength > Bullet.GRADE_DEFAULT) {
-          //   this.setCell(col[i], row[j], 0);
-          // }
+          if (strength > Bullet.GRADE_DEFAULT) {
+            this.setCell(col[i], row[j], 0);
+          }
           bRet = true;
         } else if (cell == this.FOREST || cell < 0 || cell == this.SNOW) {
           //here a bullet can destory water, snow field and forest
           //which is unrealistic:) just for fun.
-          // if (strength > Bullet.GRADE_BREAK_CONCRETE_WALL) {
-          //   this.setCell(col[i], row[j], 0);
-          //   bRet = true;
-          // }
+          if (strength > Bullet.GRADE_BREAK_CONCRETE_WALL) {
+            this.setCell(col[i], row[j], 0);
+            bRet = true;
+          }
         }
       }
     }

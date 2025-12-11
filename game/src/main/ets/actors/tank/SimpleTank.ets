@@ -1,3 +1,4 @@
+import { Score } from "../actor/Score";
 import { BattleField } from "../BattleField";
 import { Tanks } from "../Tanks";
 import { EnemyTank } from "./EnemyTank";
@@ -6,7 +7,7 @@ export class SimpleTank extends EnemyTank {
   constructor(hasPrize: boolean) {
     super(hasPrize);
     this.setType(Tanks.TYPE_SIMPLE);
-    // this.setScore(Score.SCORE_100)
+    this.setScore(Score.SCORE_100)
   }
 
   think() {
