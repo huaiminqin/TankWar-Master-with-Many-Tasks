@@ -37,6 +37,7 @@ export struct GameScene {
   private putPowerupStartTime: number = 0;
   private putPowerupPeriod: number = 120000;
 
+
   private playerTank: PlayerTank | null | undefined;
   private defaultPlayerLive: number = 9;
   private intervalID: number = 0;
@@ -240,9 +241,9 @@ export struct GameScene {
     // }
     this.drawScoreBar(g);
     this.layerManager.paint(g)
-    // if(this.gameStatus!.isVisible()){
-    //   this.gameStatus!.paint(g);
-    // }
+    if(this.gameStatus!.isVisible()){
+      this.gameStatus!.paint(g);
+    }
   }
 
   drawScoreBar(g: CanvasRenderingContext2D) {

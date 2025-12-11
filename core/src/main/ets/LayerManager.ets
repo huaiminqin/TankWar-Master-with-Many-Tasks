@@ -1,4 +1,5 @@
 import { Layer } from "./Layer";
+
 export class LayerManager{
   private layers:Layer[] = [];
 
@@ -35,4 +36,5 @@ export class LayerManager{
       }
     }
   }
+
 }
