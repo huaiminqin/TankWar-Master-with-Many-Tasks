@@ -12,14 +12,14 @@ export abstract class Tank extends Sprite implements Actor{
   private layerManager: LayerManager|null|undefined;
 
   private driveStartTime: number = 0;
-  private minimumDrivePeriod: number = 40;
+  private minimumDrivePeriod: number = 80;
   private shooting: boolean = false;
   private newBornTimer: number = 0;
 
   constructor(image: ImageBitmap, frameWidth: number, frameHeight: number) {
     super(image, frameWidth, frameHeight, Resources.TILE_WIDTH, Resources.TILE_WIDTH);
     super.setBorder(Resources.SHOW_BORDER);
-    this.setSpeed(Resources.TILE_WIDTH/4);
+    this.setSpeed(Resources.TILE_WIDTH/6);
     this.setOffset(Resources.BATTLE_FIELD_X,Resources.BATTLE_FIELD_Y)
   }
 

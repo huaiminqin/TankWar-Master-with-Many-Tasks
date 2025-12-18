@@ -73,6 +73,7 @@ export class BattleField extends TiledLayer implements Actor{
     for (let row = rowMin; row <= rowMax; ++row) {
       for (let column = columnMin; column <= columnMax; ++column) {
         let cell: number = this.getCell(column, row);
+        // 水块(负数动画瓦片)、砖墙、混凝土墙都不能通过
         if ((cell < 0) || (cell == this.BRICK_WALL) || (cell == this.CONCRETE_WALL)) {
           return true;
         }

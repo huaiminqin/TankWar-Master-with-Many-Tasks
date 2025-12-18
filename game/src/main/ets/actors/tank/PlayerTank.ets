@@ -36,7 +36,7 @@ export class PlayerTank extends Tank {
   constructor() {
     let img: ImageBitmap = Resources.getImage(Resources.PLAYER);
     super(img, img.width / 9, img.height / 4);
-    this.setSpeed(Resources.TILE_WIDTH/4);
+    this.setSpeed(Resources.TILE_WIDTH/6);
     this.sheild = Powerups.getInvulnerable();
   }
 
@@ -94,13 +94,17 @@ export class PlayerTank extends Tank {
   }
 
   keyReleased(gameAction: number) {
-    if(!this.isKeyRelease){
-      this.keyPressTimerId = setInterval(async () => {
-        this.setDirection(BattleField.NONE);
-        clearInterval(this.keyPressTimerId);
-        this.isKeyRelease = true;
-      }, 2000)
-
+    // 立即停止移动，不再延迟
+    if (gameAction == KeyCode.KEYCODE_DPAD_UP && this.getDirection() == BattleField.NORTH) {
+      this.setDirection(BattleField.NONE);
+    } else if (gameAction == KeyCode.KEYCODE_DPAD_RIGHT && this.getDirection() == BattleField.EAST) {
+      this.setDirection(BattleField.NONE);
+    } else if (gameAction == KeyCode.KEYCODE_DPAD_LEFT && this.getDirection() == BattleField.WEST) {
+      this.setDirection(BattleField.NONE);
+    } else if (gameAction == KeyCode.KEYCODE_DPAD_DOWN && this.getDirection() == BattleField.SOUTH) {
+      this.setDirection(BattleField.NONE);
+    } else if (gameAction == KeyCode.KEYCODE_DPAD_CENTER) {
+      this.setShooting(false);
     }
   }
 

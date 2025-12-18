@@ -1,9 +1,13 @@
 {
   "src": [
     "screen/StartScreen",
+    "screen/StartScreenNew",
     "screen/SplashScreen",
     "screen/StageScreen",
     "screen/ScoreScreen",
-    "screen/GameScene"
+    "screen/ScoreScreenNew",
+    "screen/GameScene",
+    "screen/GameSceneNew",
+    "screen/MissionSelectScreen"
   ]
 }

@@ -18,7 +18,7 @@ export class Tanks {
   public static STATUS_NEW_BORN: number = 0;
   public static STATUS_LIVE: number = 1;
   public static STATUS_DEAD: number = 2;
-  public static DEFAULT_SPEED: number = Resources.TILE_WIDTH / 4;
+  public static DEFAULT_SPEED: number = Resources.TILE_WIDTH / 6;
 
   public static create() {
     //player tank
