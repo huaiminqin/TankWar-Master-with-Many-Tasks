@@ -1,93 +1,150 @@
-# HuaiMIn_First_Project
+# 🎮 坦克大战 - 多元任务版
 
+基于 HarmonyOS (鸿蒙) ArkTS 开发的经典坦克大战游戏，支持多种任务模式。
 
+## 📖 项目简介
 
-## Getting started
+这是一款致敬经典的坦克大战游戏，在保留原版玩法的基础上，新增了多元化的任务系统，为玩家带来更丰富的游戏体验。
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## ✨ 功能特性
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### 🎯 多元任务系统
 
-## Add your files
+| 任务类型 | 描述 | 目标 |
+|---------|------|------|
+| 🎯 经典战役 | 消灭所有敌方坦克 | 击毁20辆敌方坦克 |
+| 🚚 护送任务 | 护送补给车到达目的地 | 保护补给车安全抵达 |
+| 🔐 情报破译 | 前往通讯站破译密码 | 在指定地点静止10秒完成破译 |
+| ⛰️ 高地占领 | 占领战略高地并坚守 | 占领高地并坚守30秒 |
+| ⏱️ 生存挑战 | 在敌军猛攻下坚持 | 存活指定时间 |
+| 🎯 综合作战 | 完成多个战术目标 | 消灭敌人 + 破译密码 |
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### 🎨 现代化界面
+
+- 卡片式任务选择界面
+- 实时任务进度显示
+- 动态得分统计
+- 流畅的动画效果
+
+### 🕹️ 游戏操作
+
+- **方向键**: 控制坦克移动
+- **空格键**: 发射炮弹
+- **数字键 2/4/6/8**: 上/左/右/下移动
+- **数字键 5**: 射击
+
+## 📁 项目结构
 
 ```
-cd existing_repo
-git remote add origin http://210.47.218.168/202321012304/huaimin_first_project.git
-git branch -M main
-git push -uf origin main
+tankwar-master/
+├── AppScope/                    # 应用配置
+├── core/                        # 核心模块
+│   └── src/main/ets/
+│       ├── Sprite.ets          # 精灵基类
+│       ├── Layer.ets           # 图层管理
+│       └── TiledLayer.ets      # 瓦片图层
+├── game/                        # 游戏模块
+│   └── src/main/ets/
+│       ├── actors/             # 游戏角色
+│       │   ├── tank/           # 坦克类
+│       │   │   ├── Tank.ets    # 坦克基类
+│       │   │   ├── PlayerTank.ets
+│       │   │   └── EnemyTank.ets
+│       │   ├── actor/          # 其他角色
+│       │   │   ├── SupplyTruck.ets    # 补给车
+│       │   │   ├── DecryptPoint.ets   # 破译点
+│       │   │   └── Highland.ets       # 高地
+│       │   ├── BattleField.ets # 战场
+│       │   └── Bullets.ets     # 子弹管理
+│       ├── mission/            # 任务系统
+│       │   ├── Mission.ets     # 任务类
+│       │   └── MissionFactory.ets # 任务工厂
+│       ├── screen/             # 游戏界面
+│       │   ├── StartScreenNew.ets     # 开始界面
+│       │   ├── MissionSelectScreen.ets # 任务选择
+│       │   ├── GameSceneNew.ets       # 游戏场景
+│       │   └── ScoreScreenNew.ets     # 得分界面
+│       ├── components/         # UI组件
+│       │   └── MissionBriefing.ets    # 任务简报
+│       └── Resources.ets       # 资源管理
+└── README.md
 ```
 
-## Integrate with your tools
+## 🚀 快速开始
 
-- [ ] [Set up project integrations](http://210.47.218.168/202321012304/huaimin_first_project/-/settings/integrations)
+### 环境要求
 
-## Collaborate with your team
+- DevEco Studio 4.0+
+- HarmonyOS SDK API 9+
+- Node.js 14+
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### 安装步骤
 
-## Test and Deploy
+1. 克隆项目
+```bash
+git clone <repository-url>
+cd tankwar-master
+```
 
-Use the built-in continuous integration in GitLab.
+2. 安装依赖
+```bash
+ohpm install
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+3. 构建项目
+```bash
+hvigorw assembleHap
+```
 
-***
+4. 运行项目
+   - 在 DevEco Studio 中打开项目
+   - 连接设备或启动模拟器
+   - 点击运行按钮
 
-# Editing this README
+## 🎮 游戏玩法
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### 经典模式
+消灭战场上的所有敌方坦克，同时保护基地不被摧毁。
 
-## Suggestions for a good README
+### 护送任务
+补给车会沿着预设路线前进，玩家需要消灭沿途的敌人，保护补给车安全到达目的地。
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### 情报破译
+战场上会出现密码破译点（紫色闪烁图标），玩家需要驾驶坦克到达该位置并保持静止10秒完成破译。
 
-## Name
-Choose a self-explaining name for your project.
+### 高地占领
+战场上会出现战略高地（山形图标），玩家需要进入占领区域并坚守30秒。注意：如果敌人也进入区域，将进入争夺状态。
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### 生存挑战
+在敌军的猛烈进攻下坚持指定时间，时间到达后任务完成。
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## 🛠️ 技术实现
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- **开发框架**: HarmonyOS ArkTS
+- **UI框架**: ArkUI 声明式开发
+- **渲染**: Canvas 2D 绘图
+- **状态管理**: @State 装饰器
+- **路由**: @kit.ArkUI router
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 📝 更新日志
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### v2.0 - 多元任务版
+- 新增5种任务类型
+- 新增任务选择界面
+- 新增实时任务进度显示
+- 优化坦克移动手感
+- 修复碰撞检测问题
+- 现代化UI设计
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### v1.0 - 经典版
+- 基础坦克大战玩法
+- 敌方AI
+- 道具系统
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## 👨‍💻 作者
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+HuaiMin
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## 📄 许可证
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+MIT License
