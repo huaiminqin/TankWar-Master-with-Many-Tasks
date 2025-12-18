@@ -82,7 +82,7 @@ tankwar-master/
 
 1. 克隆项目
 ```bash
-git clone <repository-url>
+git clone http://210.47.218.168/202321012304/huaimin_first_project.git
 cd tankwar-master
 ```
 
