@@ -11,6 +11,8 @@ export class Powerups {
   public static POOL_SIZE: number = 10;
 
   public static create() {
+    // 清空现有数组，确保每次进入关卡都是新开始
+    Powerups.POWERUPS = [];
     for (let i = 0; i < Powerups.POOL_SIZE; i++) {
       Powerups.POWERUPS.push(new Powerup(Powerup.NOTHING));
       Powerups.POWERUPS[i].setVisible(false);
