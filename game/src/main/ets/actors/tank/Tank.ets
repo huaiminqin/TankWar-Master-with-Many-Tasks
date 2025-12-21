@@ -12,7 +12,7 @@ export abstract class Tank extends Sprite implements Actor{
   private layerManager: LayerManager|null|undefined;
 
   private driveStartTime: number = 0;
-  private minimumDrivePeriod: number = 80;
+  private minimumDrivePeriod: number = 40; // 降低移动间隔，提高流畅度
   private shooting: boolean = false;
   private newBornTimer: number = 0;
 
