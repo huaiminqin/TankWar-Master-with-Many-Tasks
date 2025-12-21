@@ -1,5 +1,6 @@
 import Resources from "../../Resources";
 import { GameScene } from "../../screen/GameScene";
+import { GameSceneNew } from "../../screen/GameSceneNew";
 import { Bullet } from "../actor/Bullet";
 import { BattleField } from "../BattleField";
 import { Bullets } from "../Bullets";
@@ -33,15 +34,15 @@ export abstract  class EnemyTank extends  Tank{
     switch (this.getType()) {
       case Tanks.TYPE_SIMPLE:
       case Tanks.TYPE_SMART:
-        this.setSpeed(Resources.TILE_WIDTH / 6);
+        this.setSpeed(Resources.TILE_WIDTH / 10); // 降低敌人速度
         this.blood = 1;
         break;
       case Tanks.TYPE_FAST:
         this.blood = 1;
-        this.setSpeed( Resources.TILE_WIDTH / 2);
+        this.setSpeed(Resources.TILE_WIDTH / 5); // 降低快速敌人速度
         break;
       case Tanks.TYPE_HEAVY:
-        this.setSpeed(Resources.TILE_WIDTH / 6);
+        this.setSpeed(Resources.TILE_WIDTH / 12); // 降低重型敌人速度
         this.blood = 4;
         break;
     }
@@ -104,6 +105,7 @@ export abstract  class EnemyTank extends  Tank{
   explode() {
     if (this.getType() == Tanks.TYPE_HEAVY && this.hasPrize && this.blood == 4) {
       GameScene.canPutPowerup = true;
+      GameSceneNew.canPutPowerup = true;
       this.hasPrize = false;
     }
     this.blood--;
@@ -111,10 +113,15 @@ export abstract  class EnemyTank extends  Tank{
       super.explode();
       Scores.show(this.getX(), this.getY(), this.score);
       GameScene.enemyTankRemains--;
+      GameSceneNew.enemyTankRemains--;
       if (this.hasPrize) {
         GameScene.canPutPowerup = true;
+        GameSceneNew.canPutPowerup = true;
       }
-      GameScene.enemyTanksCount[this.getType()]++;
+      // 更新两个场景的击杀计数
+      const tankType = this.getType();
+      GameScene.enemyTanksCount[tankType]++;
+      GameSceneNew.enemyTanksCount[tankType]++;
     }
   }
 
