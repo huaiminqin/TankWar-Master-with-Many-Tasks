@@ -21,6 +21,7 @@ struct StartScreenNew {
       Resources.loadResources();
     }
     this.currentLevel = Resources.gameLevel;
+    this.soundEnabled = Resources.isPlayingSound;
     this.isLoaded = true;
   }
 
