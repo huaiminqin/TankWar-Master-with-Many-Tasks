@@ -18,9 +18,11 @@ export class Tanks {
   public static STATUS_NEW_BORN: number = 0;
   public static STATUS_LIVE: number = 1;
   public static STATUS_DEAD: number = 2;
-  public static DEFAULT_SPEED: number = Resources.TILE_WIDTH / 6;
+  public static DEFAULT_SPEED: number = Resources.TILE_WIDTH / 4; // 提高玩家默认速度
 
   public static create() {
+    // 清空现有数组，确保每次进入关卡都是新开始
+    Tanks.TANKS = [];
     //player tank
     Tanks.TANKS.push(new PlayerTank());
     //max 7 simple tanks
