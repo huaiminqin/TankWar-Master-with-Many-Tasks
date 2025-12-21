@@ -7,6 +7,8 @@ export class Explosions {
   public static POOL_SIZE = 10;
 
   public static create() {
+    // 清空现有数组，确保每次进入关卡都是新开始
+    Explosions.EXPLOSIONS = [];
     for (let i = 0; i < Explosions.POOL_SIZE; ++i) {
       Explosions.EXPLOSIONS.push(new Explosion(Explosion.SMALL));
     }
