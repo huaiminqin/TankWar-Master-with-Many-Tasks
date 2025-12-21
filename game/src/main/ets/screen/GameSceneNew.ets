@@ -53,6 +53,7 @@ export struct GameSceneNew {
   @State private highlandStatusText: string = '';
   @State private decryptProgressList: number[] = [];
   @State private survivalElapsed: number = 0;
+  @State private killedEnemyCount: number = 0; // 击杀敌人数量
 
   // 特殊任务对象
   private supplyTruck: SupplyTruck | null = null;
@@ -98,6 +99,18 @@ export struct GameSceneNew {
     if (type) {
       this.missionType = type;
     }
+    // 重置静态变量，确保每次进入关卡都是新开始
+    GameSceneNew.enemyTankRemains = GameSceneNew.TOTAL_ENEMY_TANKS;
+    GameSceneNew.canPutPowerup = false;
+    GameSceneNew.enemyTanksCount = [0, 0, 0, 0];
+  }
+
+  aboutToDisappear() {
+    // 清理定时器
+    if (this.intervalID > 0) {
+      clearInterval(this.intervalID);
+      this.intervalID = 0;
+    }
   }
 
   build() {
@@ -117,7 +130,7 @@ export struct GameSceneNew {
         .onReady(() => {
           this.intervalID = setInterval(async () => {
             this.run();
-          }, 200);
+          }, 60); // ~16fps - reduce CPU load
         })
 
       // 任务目标面板
@@ -140,36 +153,67 @@ export struct GameSceneNew {
   @Builder
   MissionObjectivePanel() {
     Column() {
-      // 隐藏的触发器，用于强制刷新
-      Text(`${this.missionUpdateTrigger}`)
-        .fontSize(0)
-        .opacity(0)
-
       // 任务名称
       Text(this.currentMission!.getName())
         .fontSize(14)
         .fontColor('#4fc3f7')
         .fontWeight(FontWeight.Bold)
 
-      // 任务目标列表
-      ForEach(this.currentMission!.getObjectives(), (obj: MissionObjective, idx: number) => {
+      // 经典模式 - 直接显示击杀数
+      if (this.missionType === 'classic') {
         Row() {
-          Text(this.getStatusIcon(obj.status))
+          Text('🎯 ')
             .fontSize(12)
-            .margin({ right: 4 })
-          Text(`${obj.description}`)
+          Text('消灭敌方坦克')
             .fontSize(11)
             .fontColor('#ffffff')
             .layoutWeight(1)
-          if (obj.target > 1) {
-            Text(`${obj.progress}/${obj.target}`)
-              .fontSize(11)
-              .fontColor('#ffd700')
-          }
+          Text(`${this.killedEnemyCount}/20`)
+            .fontSize(11)
+            .fontColor('#ffd700')
         }
         .width('100%')
         .margin({ top: 2 })
-      }, (obj: MissionObjective, idx: number) => `${idx}-${obj.progress}-${obj.status}`)
+      }
+
+      // 生存模式 - 直接显示时间
+      if (this.missionType === 'survival') {
+        Row() {
+          Text('⏱️ ')
+            .fontSize(12)
+          Text('坚持生存')
+            .fontSize(11)
+            .fontColor('#ffffff')
+            .layoutWeight(1)
+          Text(`${this.survivalElapsed}/120秒`)
+            .fontSize(11)
+            .fontColor('#ffd700')
+        }
+        .width('100%')
+        .margin({ top: 2 })
+      }
+
+      // 其他任务类型使用 ForEach
+      if (this.missionType !== 'classic' && this.missionType !== 'survival') {
+        ForEach(this.currentMission!.getObjectives(), (obj: MissionObjective, idx: number) => {
+          Row() {
+            Text(this.getStatusIcon(obj.status))
+              .fontSize(12)
+              .margin({ right: 4 })
+            Text(`${obj.description}`)
+              .fontSize(11)
+              .fontColor('#ffffff')
+              .layoutWeight(1)
+            if (obj.target > 1) {
+              Text(`${obj.progress}/${obj.target}`)
+                .fontSize(11)
+                .fontColor('#ffd700')
+            }
+          }
+          .width('100%')
+          .margin({ top: 2 })
+        }, (obj: MissionObjective, idx: number) => `${idx}-${this.missionUpdateTrigger}`)
+      }
 
       // 特殊任务进度 - 护送任务
       if (this.missionType === 'escort') {
@@ -229,19 +273,6 @@ export struct GameSceneNew {
         }
         .margin({ top: 4 })
       }
-
-      // 生存任务倒计时
-      if (this.missionType === 'survival') {
-        Row() {
-          Text('⏱️ 已坚持: ')
-            .fontSize(11)
-            .fontColor('#ffffff')
-          Text(`${this.survivalElapsed}秒`)
-            .fontSize(11)
-            .fontColor('#ffd700')
-        }
-        .margin({ top: 4 })
-      }
     }
     .padding(8)
     .borderRadius(8)
@@ -279,6 +310,7 @@ export struct GameSceneNew {
           .borderRadius(20)
           .onClick(() => {
             clearInterval(this.intervalID);
+            Resources.isPlayingSound = false; // 退出时关闭音效
             router.back();
           })
       }
@@ -321,6 +353,9 @@ export struct GameSceneNew {
     let yTiles: number = Math.floor((this.sceneHeight - this.barHeight) / Resources.TILE_WIDTH);
     Resources.BATTLE_FIELD_X = (this.sceneWidth - xTiles * Resources.TILE_WIDTH) / 2;
     Resources.BATTLE_FIELD_Y = this.sceneHeight - yTiles * Resources.TILE_WIDTH - Resources.BATTLE_FIELD_X;
+
+    // 重置 LayerManager
+    this.layerManager = new LayerManager();
 
     this.battleField = new BattleField(xTiles, yTiles, this.context);
     this.battleField.initBattlefield();
@@ -456,6 +491,7 @@ export struct GameSceneNew {
     this.gameOverStartTime = 0;
     this.survivalStartTime = Date.now();
     this.survivalElapsed = 0;
+    this.killedEnemyCount = 0;
     this.gameStatus!.setVisible(false);
     if (this.isGameover) {
       this.playerTank!.setScore(0);
@@ -713,6 +749,8 @@ export struct GameSceneNew {
     for (let i = 0; i < 4; i++) {
       killedCount += GameSceneNew.enemyTanksCount[i];
     }
+    // 更新状态变量以触发UI刷新
+    this.killedEnemyCount = killedCount;
     this.currentMission!.updateObjectiveProgress(MissionType.DESTROY_ALL_ENEMIES, killedCount);
 
     // 触发UI更新
@@ -749,8 +787,12 @@ export struct GameSceneNew {
       this.playerTank!.addScore(this.currentMission.getBonusScore());
     }
     Resources.gameLevel++;
-    clearInterval(this.intervalID);
-    router.pushUrl({ url: 'screen/ScoreScreenNew' });
+    if (this.intervalID > 0) {
+      clearInterval(this.intervalID);
+      this.intervalID = 0;
+    }
+    // 使用 replaceUrl 避免页面堆栈问题
+    router.replaceUrl({ url: 'screen/ScoreScreenNew' });
   }
 
   missionFail(reason: string) {
@@ -769,11 +811,13 @@ export struct GameSceneNew {
         this.gameStatus!.setPosition(this.gameStatus!.getX(), this.gameStatus!.getY() - 20);
       }
     } else if (!this.showFailPanel) {
-      clearInterval(this.intervalID);
+      if (this.intervalID > 0) {
+        clearInterval(this.intervalID);
+        this.intervalID = 0;
+      }
       this.gameOverStartTime = 0;
-      setTimeout(() => {
-        router.pushUrl({ url: 'screen/ScoreScreenNew' });
-      }, 3000);
+      // 使用 replaceUrl 避免页面堆栈问题
+      router.replaceUrl({ url: 'screen/ScoreScreenNew' });
     }
   }
 
@@ -900,12 +944,12 @@ export struct GameSceneNew {
       if (this.isGameover) return;
       switch (e.keyCode) {
         case KeyCode.KEYCODE_2:
-        case KeyCode.KEYCODE_DPAD_UP:
-          gameAction = KeyCode.KEYCODE_DPAD_UP;
-          break;
-        case KeyCode.KEYCODE_8:
         case KeyCode.KEYCODE_DPAD_DOWN:
           gameAction = KeyCode.KEYCODE_DPAD_DOWN;
+          break;
+        case KeyCode.KEYCODE_8:
+        case KeyCode.KEYCODE_DPAD_UP:
+          gameAction = KeyCode.KEYCODE_DPAD_UP;
           break;
         case KeyCode.KEYCODE_5:
         case KeyCode.KEYCODE_SPACE:
