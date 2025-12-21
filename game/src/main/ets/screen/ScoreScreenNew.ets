@@ -213,7 +213,7 @@ struct ScoreScreenNew {
             .enabled(!this.isAnimating)
             .opacity(this.isAnimating ? 0.5 : 1)
             .onClick(() => {
-              router.pushUrl({ url: 'screen/MissionSelectScreen' });
+              router.replaceUrl({ url: 'screen/MissionSelectScreen' });
             })
         }
         .margin({ bottom: 40 })
