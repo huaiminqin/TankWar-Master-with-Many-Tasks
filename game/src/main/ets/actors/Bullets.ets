@@ -7,6 +7,8 @@ export class Bullets {
   public static POOL_SIZE: number = 20;
 
   public static create() {
+    // 清空现有数组，确保每次进入关卡都是新开始
+    Bullets.BULLETS = [];
     for (let i = 0; i < Bullets.POOL_SIZE; i++) {
       Bullets.BULLETS.push(new Bullet(Bullet.GRADE_DEFAULT, BattleField.NONE, 0));
       Bullets.BULLETS[i].setVisible(false);
