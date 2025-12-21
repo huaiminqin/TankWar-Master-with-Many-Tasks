@@ -259,7 +259,7 @@ export class Highland extends Sprite implements Actor {
       g.fill();
     }
 
-    // 绘制占领进度条
+    // 绘制占领进度条（仅在占领中或争夺中显示）
     if (this.status === HighlandStatus.CAPTURING || this.status === HighlandStatus.CONTESTED) {
       const progressBarWidth = w * 0.8;
       const progressBarHeight = 6;
@@ -269,10 +269,8 @@ export class Highland extends Sprite implements Actor {
 
       g.fillStyle = this.status === HighlandStatus.CONTESTED ? '#ff9800' : '#4fc3f7';
       g.fillRect(x + w * 0.1, y - 12, progressBarWidth * (this.captureProgress / 100), progressBarHeight);
-    }
-
-    // 已占领时显示坚守时间
-    if (this.status === HighlandStatus.CAPTURED) {
+    } else if (this.status === HighlandStatus.CAPTURED) {
+      // 已占领时只显示坚守时间进度条
       const holdProgressWidth = w * 0.8;
       const holdProgressHeight = 6;
 
@@ -280,7 +278,13 @@ export class Highland extends Sprite implements Actor {
       g.fillRect(x + w * 0.1, y - 12, holdProgressWidth, holdProgressHeight);
 
       g.fillStyle = '#4caf50';
-      g.fillRect(x + w * 0.1, y - 12, holdProgressWidth * (this.holdTime / this.requiredHoldTime), holdProgressHeight);
+      g.fillRect(x + w * 0.1, y - 12, holdProgressWidth * Math.min(1, this.holdTime / this.requiredHoldTime), holdProgressHeight);
+      
+      // 显示坚守时间文字
+      g.fillStyle = '#ffffff';
+      g.font = '10px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(`${this.holdTime}/${this.requiredHoldTime}s`, centerX, y - 16);
     }
   }
 
