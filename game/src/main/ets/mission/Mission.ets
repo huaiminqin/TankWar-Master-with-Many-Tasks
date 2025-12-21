@@ -58,12 +58,19 @@ export class Mission {
   }
 
   updateObjectiveProgress(type: MissionType, progress: number): void {
-    for (let obj of this.objectives) {
+    for (let i = 0; i < this.objectives.length; i++) {
+      const obj = this.objectives[i];
       if (obj.type === type && obj.status === MissionStatus.IN_PROGRESS) {
-        obj.progress = Math.min(progress, obj.target);
-        if (obj.progress >= obj.target) {
-          obj.status = MissionStatus.COMPLETED;
-        }
+        // 直接修改数组元素以确保引用更新
+        this.objectives[i] = {
+          type: obj.type,
+          description: obj.description,
+          progress: Math.min(progress, obj.target),
+          target: obj.target,
+          status: progress >= obj.target ? MissionStatus.COMPLETED : obj.status,
+          timeLimit: obj.timeLimit,
+          startTime: obj.startTime
+        };
       }
     }
     this.checkMissionStatus();
