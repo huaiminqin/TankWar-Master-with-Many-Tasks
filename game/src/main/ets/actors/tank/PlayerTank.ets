@@ -36,7 +36,7 @@ export class PlayerTank extends Tank {
   constructor() {
     let img: ImageBitmap = Resources.getImage(Resources.PLAYER);
     super(img, img.width / 9, img.height / 4);
-    this.setSpeed(Resources.TILE_WIDTH/6);
+    this.setSpeed(Resources.TILE_WIDTH/4); // 提高玩家坦克速度
     this.sheild = Powerups.getInvulnerable();
   }
 
