@@ -6,6 +6,8 @@ export class Scores {
   public static POOL_SIZE: number = 10;
 
   public static create() {
+    // 清空现有数组，确保每次进入关卡都是新开始
+    Scores.SCORES = [];
     for (let i = 0; i < Scores.POOL_SIZE; i++) {
       Scores.SCORES.push(new Score());
       Scores.SCORES[i].setVisible(false);
