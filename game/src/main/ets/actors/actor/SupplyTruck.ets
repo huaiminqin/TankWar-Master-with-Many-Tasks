@@ -92,7 +92,7 @@ export class SupplyTruck extends Sprite implements Actor {
         this.setDirection(dy > 0 ? BattleField.SOUTH : BattleField.NORTH);
       }
 
-      // 移动
+      // 计算移动量
       const moveX = dx !== 0 ? (dx > 0 ? Math.min(this.truckSpeed, dx) : Math.max(-this.truckSpeed, dx)) : 0;
       const moveY = dy !== 0 ? (dy > 0 ? Math.min(this.truckSpeed, dy) : Math.max(-this.truckSpeed, dy)) : 0;
       
